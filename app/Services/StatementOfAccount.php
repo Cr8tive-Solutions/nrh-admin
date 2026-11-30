@@ -23,6 +23,9 @@ use Illuminate\Support\Collection;
  *
  * Aging covers invoices that are still unpaid/overdue today, net of verified
  * receipts, bucketed by days past due_at.
+ *
+ * The client portal has a copy (nrh-intelligence App\Services\StatementOfAccount)
+ * that customers see — keep the two in sync.
  */
 class StatementOfAccount
 {
