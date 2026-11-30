@@ -63,6 +63,25 @@
             @endif
         </div>
 
+        {{-- Purchase order — editable at any status; printed in the PDF's "P.O No" box. --}}
+        <div class="border-t border-gray-100 pt-4 mb-5">
+            <div class="text-xs text-gray-500 uppercase font-medium mb-1">P.O. Number</div>
+            @allowed('invoice.manage')
+            <form method="POST" action="{{ route('invoices.po-number', $invoice) }}" class="flex items-center gap-2">
+                @csrf @method('PATCH')
+                <input type="text" name="po_number" value="{{ old('po_number', $invoice->po_number) }}" maxlength="100"
+                       placeholder="None — prints as NIL"
+                       class="border border-gray-300 rounded-md px-3 py-1.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600 w-64">
+                <button type="submit" class="nrh-btn nrh-btn-ghost" style="font-size:12px;">Save</button>
+            </form>
+            @error('po_number')
+            <div class="text-xs mt-1" style="color:var(--danger);">{{ $message }}</div>
+            @enderror
+            @else
+            <div class="font-mono text-sm text-gray-900">{{ $invoice->po_number ?: 'NIL' }}</div>
+            @endallowed
+        </div>
+
         {{-- Line items --}}
         <table class="w-full text-sm mb-5">
             <thead>

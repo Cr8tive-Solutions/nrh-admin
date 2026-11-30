@@ -215,7 +215,7 @@
                 <table class="meta-table">
                     <tr><td class="k">Date</td><td class="v">{{ $issued }}</td></tr>
                     <tr><td class="k">Invoice No</td><td class="v">{{ $invoice->number }}</td></tr>
-                    <tr><td class="k">P.O No</td><td class="v">NIL</td></tr>
+                    <tr><td class="k">P.O No</td><td class="v">{{ $invoice->po_number ?: 'NIL' }}</td></tr>
                     <tr><td class="k">Invoice Date</td><td class="v">{{ $issued }}</td></tr>
                     <tr><td class="k">Payment Term</td><td class="v">{{ $paymentTerm }}</td></tr>
                 </table>

@@ -418,6 +418,22 @@ class InvoiceController extends Controller
     }
 
     /**
+     * Set or clear the customer's purchase order number. Allowed whatever the
+     * invoice's status — a PO often arrives after the invoice has gone out, and
+     * it only changes the "P.O No" box on the PDF, not any amount.
+     */
+    public function updatePoNumber(Request $request, Invoice $invoice)
+    {
+        $data = $request->validate([
+            'po_number' => 'nullable|string|max:100',
+        ]);
+
+        $invoice->update(['po_number' => trim($data['po_number'] ?? '') ?: null]);
+
+        return back()->with('success', $invoice->po_number ? 'PO number saved.' : 'PO number cleared.');
+    }
+
+    /**
      * Settle an invoice by hand. Whatever verified receipts have not covered is
      * booked as a payment transaction, so the Statement of Account shows the
      * invoice as settled rather than still owed.

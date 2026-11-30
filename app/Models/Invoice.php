@@ -13,7 +13,7 @@ class Invoice extends Model
     use HasHashid;
 
     protected $fillable = [
-        'customer_id', 'number', 'period', 'period_date', 'period_end', 'status',
+        'customer_id', 'number', 'po_number', 'period', 'period_date', 'period_end', 'status',
         'issued_at', 'due_at', 'subtotal', 'tax', 'total',
     ];
 

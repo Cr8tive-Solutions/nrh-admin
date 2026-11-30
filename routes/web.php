@@ -206,6 +206,7 @@ Route::middleware('admin.auth')->group(function () {
         Route::get('/invoices/{invoice}/edit', [InvoiceController::class, 'edit'])->name('invoices.edit');
         Route::put('/invoices/{invoice}', [InvoiceController::class, 'update'])->name('invoices.update');
         Route::patch('/invoices/{invoice}/paid', [InvoiceController::class, 'markPaid'])->name('invoices.paid');
+        Route::patch('/invoices/{invoice}/po-number', [InvoiceController::class, 'updatePoNumber'])->name('invoices.po-number');
     });
 
     // ── transaction.manage ───────────────────────────────────────────────────
