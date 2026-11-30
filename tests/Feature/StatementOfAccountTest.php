@@ -59,7 +59,7 @@ it('leaves out activity after the period end', function () {
 
 it('dates transactions in the display timezone', function () {
     // 2026-03-31 17:00 UTC is already 1 April in Kuala Lumpur.
-    ($this->transaction)(['type' => 'topup', 'amount' => 80.00, 'created_at' => '2026-03-31 17:00:00']);
+    ($this->transaction)(['amount' => 80.00, 'created_at' => '2026-03-31 17:00:00']);
 
     expect(($this->statement)('2026-03-01', '2026-03-31')->entries)->toBeEmpty()
         ->and(($this->statement)('2026-04-01', '2026-04-30')->closingBalance)->toBe(-80.0);
@@ -75,6 +75,28 @@ it('pairs a cash request payment with a charge so it nets to zero', function () 
         ->and($soa->totalDebit)->toBe(68.0)
         ->and($soa->totalCredit)->toBe(68.0)
         ->and($soa->closingBalance)->toBe(0.0);
+});
+
+it('leaves legacy topups off the statement', function () {
+    ($this->transaction)(['type' => 'topup', 'amount' => 1000.00, 'created_at' => '2026-05-06 02:00:00']);
+    ($this->transaction)(['type' => 'adjustment', 'amount' => 25.00, 'created_at' => '2026-05-07 02:00:00']);
+
+    $soa = ($this->statement)('2026-05-01', '2026-05-31');
+
+    expect($soa->entries->pluck('kind')->all())->toBe(['adjustment'])
+        ->and($soa->closingBalance)->toBe(-25.0);
+});
+
+it('no longer lets staff record a topup', function () {
+    ($this->as)()->post(route('transactions.store'), [
+        'customer_id' => $this->customerId,
+        'type' => 'topup',
+        'amount' => 500,
+        'method' => 'Bank Transfer',
+        'status' => 'completed',
+    ])->assertSessionHasErrors('type');
+
+    expect(DB::table('transactions')->where('customer_id', $this->customerId)->count())->toBe(0);
 });
 
 it('ignores transactions that are not completed', function () {

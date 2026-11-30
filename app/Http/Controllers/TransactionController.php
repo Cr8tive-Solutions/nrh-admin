@@ -25,6 +25,7 @@ class TransactionController extends Controller
     public function create()
     {
         $customers = Customer::orderBy('name')->get();
+
         return view('transactions.create', compact('customers'));
     }
 
@@ -32,12 +33,13 @@ class TransactionController extends Controller
     {
         $data = $request->validate([
             'customer_id' => 'required|exists:customers,id',
-            'type'        => 'required|in:topup,payment,adjustment',
-            'amount'      => 'required|numeric|min:0.01',
-            'method'      => 'required|string|max:100',
-            'reference'   => 'nullable|string|max:255',
-            'notes'       => 'nullable|string',
-            'status'      => 'required|string|max:50',
+            // Billing is credit or cash only — topups are no longer recorded.
+            'type' => 'required|in:payment,adjustment',
+            'amount' => 'required|numeric|min:0.01',
+            'method' => 'required|string|max:100',
+            'reference' => 'nullable|string|max:255',
+            'notes' => 'nullable|string',
+            'status' => 'required|string|max:50',
         ]);
 
         Transaction::create($data);

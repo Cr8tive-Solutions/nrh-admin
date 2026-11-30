@@ -446,7 +446,6 @@ class AdminGuide
             'blocks' => [
                 ['type' => 'p', 'text' => 'The transactions ledger records money movement against a customer. Most entries are written automatically when you verify a payment slip or receipt — record one by hand only for movements that have no slip behind them.'],
                 ['type' => 'table', 'head' => ['Type', 'Use for'], 'widths' => ['26%', '74%'], 'rows' => [
-                    ['<code>topup</code>', 'Funds added to the customer\'s balance in advance of work.'],
                     ['<code>payment</code>', 'Settlement of an invoice or a cash-billed request.'],
                     ['<code>adjustment</code>', 'Corrections, credits and write-offs. Always put the reason in the notes.'],
                 ]],
@@ -616,7 +615,7 @@ class AdminGuide
                     ['Candidate', '<code>new</code> · <code>in_progress</code> · <code>flagged</code> · <code>complete</code>'],
                     ['Invoice', '<code>unpaid</code> · <code>paid</code> · <code>overdue</code>'],
                     ['Payment receipt', '<code>pending</code> · <code>verified</code> · <code>rejected</code>'],
-                    ['Transaction type', '<code>topup</code> · <code>payment</code> · <code>adjustment</code>'],
+                    ['Transaction type', '<code>payment</code> · <code>adjustment</code> (older <code>topup</code> rows are no longer recorded and are left off statements)'],
                     ['DSAR', '<code>received</code> · <code>verifying_identity</code> · <code>in_progress</code> · <code>completed</code> · <code>rejected</code>'],
                     ['Admin role', '<code>super_admin</code> · <code>operations</code> · <code>finance</code> · <code>viewer</code>'],
                     ['Admin status', '<code>active</code> · <code>inactive</code>'],

@@ -15,8 +15,10 @@ use Illuminate\Support\Collection;
  *
  * Ledger rules — balance is the amount the customer owes:
  *  - DEBIT:  every invoice, dated by issued_at.
- *  - CREDIT: every completed transaction (payment, topup, adjustment), dated by
- *            created_at in the display timezone.
+ *  - CREDIT: every completed payment or adjustment, dated by created_at in the
+ *            display timezone. Topups are left out: customers are billed only
+ *            by credit (monthly invoice) or cash (per request), and the few
+ *            legacy topup rows are prepaid funds, not settlement of a charge.
  *  - Cash per-request payments settle a request that never gets an invoice, so
  *    each one is paired with a synthetic DEBIT for that request — the two net
  *    to zero instead of leaving an unexplained credit on the statement.
@@ -126,6 +128,7 @@ class StatementOfAccount
     {
         $transactions = Transaction::where('customer_id', $this->customer->id)
             ->where('status', 'completed')
+            ->whereIn('type', ['payment', 'adjustment'])
             ->where('created_at', '<=', $this->to->copy()->utc())
             ->get();
 

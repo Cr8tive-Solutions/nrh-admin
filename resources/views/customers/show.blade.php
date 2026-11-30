@@ -349,13 +349,6 @@
             <div class="ch-stat-value {{ $stats['invoices_unpaid'] > 0 ? 'warn' : '' }}">{{ $stats['invoices_unpaid'] }}</div>
             <div class="ch-stat-label">Unpaid</div>
         </div>
-        <div class="ch-stat">
-            @php $ledgerBalance = $customer->ledgerBalance(); @endphp
-            <div class="ch-stat-value" title="Derived from the transactions ledger (topups + adjustments − payments). '—' means no prepaid credit on file.">
-                {{ $ledgerBalance !== null ? 'MYR '.number_format($ledgerBalance, 2) : '—' }}
-            </div>
-            <div class="ch-stat-label">Prepaid credit</div>
-        </div>
     </div>
 </div>
 
@@ -437,12 +430,6 @@
             <div class="col-2">
                 <div class="ch-info-label">Office Address</div>
                 <div class="ch-info-value {{ $customer->address ? '' : 'muted' }}" style="white-space: pre-line;">{{ $customer->address ?? 'No address on file' }}</div>
-            </div>
-            <div>
-                <div class="ch-info-label">Prepaid Credit</div>
-                <div class="ch-info-value mono" style="font-weight: 500;" title="Derived from the transactions ledger (topups + adjustments − payments).">
-                    {{ ($ledgerBalance ?? $customer->ledgerBalance()) !== null ? 'MYR '.number_format($ledgerBalance ?? $customer->ledgerBalance(), 2) : '—' }}
-                </div>
             </div>
             <div>
                 <div class="ch-info-label">Customer Since</div>

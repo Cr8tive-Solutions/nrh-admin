@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\Customer;
 use App\Models\Invoice;
 use App\Models\InvoicePaymentReceipt;
 use App\Models\ScreeningRequest;
@@ -49,34 +48,6 @@ it('lets the verify cascade flip an overdue invoice to paid', function () {
 
     expect(Invoice::find($invoiceId)->status)->toBe('paid')
         ->and(ScreeningRequest::find($requestId)->status)->toBe('in_progress');
-});
-
-// ── Customer::ledgerBalance() ────────────────────────────────────────────────
-
-it('has no prepaid balance without topup or adjustment rows', function () {
-    DB::table('transactions')->insert([
-        'customer_id' => $this->customerId, 'type' => 'payment', 'amount' => 500,
-        'status' => 'completed', 'method' => 'Bank Transfer',
-        'created_at' => now(), 'updated_at' => now(),
-    ]);
-
-    expect(Customer::find($this->customerId)->ledgerBalance())->toBeNull();
-});
-
-it('derives the prepaid balance from topups, adjustments and payments', function () {
-    foreach ([
-        ['type' => 'topup', 'amount' => 1000, 'status' => 'completed'],
-        ['type' => 'adjustment', 'amount' => 50, 'status' => 'completed'],
-        ['type' => 'payment', 'amount' => 300, 'status' => 'completed'],
-        ['type' => 'topup', 'amount' => 999, 'status' => 'pending'], // ignored
-    ] as $txn) {
-        DB::table('transactions')->insert($txn + [
-            'customer_id' => $this->customerId, 'method' => 'Bank Transfer',
-            'created_at' => now(), 'updated_at' => now(),
-        ]);
-    }
-
-    expect(Customer::find($this->customerId)->ledgerBalance())->toBe(750.0);
 });
 
 // ── Candidate document download ──────────────────────────────────────────────

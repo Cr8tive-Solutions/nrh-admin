@@ -30,7 +30,6 @@
                         class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
                     <option value="">Select…</option>
                     <option value="payment" {{ old('type') === 'payment' ? 'selected' : '' }}>Payment</option>
-                    <option value="topup" {{ old('type') === 'topup' ? 'selected' : '' }}>Top-up</option>
                     <option value="adjustment" {{ old('type') === 'adjustment' ? 'selected' : '' }}>Adjustment</option>
                 </select>
             </div>
