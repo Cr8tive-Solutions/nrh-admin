@@ -112,6 +112,7 @@ Route::middleware('admin.auth')->group(function () {
     Route::get('/invoices', [InvoiceController::class, 'index'])->name('invoices.index');
 
     Route::get('/transactions', [TransactionController::class, 'index'])->name('transactions.index');
+    Route::get('/transactions/{transaction}/receipt', [TransactionController::class, 'receipt'])->name('transactions.receipt');
 
     // Statement of Account — read-only, any admin role (same as invoices).
     Route::get('/statements', [StatementController::class, 'index'])->name('statements.index');

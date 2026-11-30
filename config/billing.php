@@ -40,6 +40,12 @@ return [
 
     'cheque_payee' => env('BILLING_CHEQUE_PAYEE', 'NRH INTELLIGENCE SDN BHD'),
 
+    /*
+     | Printed in the enquiry line of the official receipt PDF. Keep in sync
+     | with the other portal's config/billing.php.
+     */
+    'receipt_enquiry_emails' => ['nadiaa@nrhintelligence.com', 'rebecca@nrhintelligence.com'],
+
     'currency' => env('BILLING_CURRENCY', 'MYR'),
 
 ];

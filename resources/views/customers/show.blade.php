@@ -982,6 +982,7 @@
                     <th>Method</th>
                     <th>Reference</th>
                     <th>Status</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
@@ -995,6 +996,11 @@
                     <td style="color: var(--ink-500);">{{ $tx->method }}</td>
                     <td style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-500);">{{ $tx->reference ?? '—' }}</td>
                     <td><span class="badge badge-gray">{{ $tx->status }}</span></td>
+                    <td style="text-align: right;">
+                        @if($tx->receipt_number)
+                        <a href="{{ route('transactions.receipt', $tx) }}" target="_blank" rel="noopener" style="color: var(--emerald-700); font-size: 11px; font-weight: 600; text-decoration: none;">Receipt →</a>
+                        @endif
+                    </td>
                 </tr>
                 @endforeach
             </tbody>

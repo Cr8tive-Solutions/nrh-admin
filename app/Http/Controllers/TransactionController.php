@@ -4,7 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Customer;
 use App\Models\Transaction;
+use App\Services\PaymentReceipt;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class TransactionController extends Controller
 {
@@ -38,12 +41,39 @@ class TransactionController extends Controller
             'amount' => 'required|numeric|min:0.01',
             'method' => 'required|string|max:100',
             'reference' => 'nullable|string|max:255',
+            'payment_reference' => 'nullable|string|max:200',
             'notes' => 'nullable|string',
             'status' => 'required|string|max:50',
         ]);
 
-        Transaction::create($data);
+        // Inside a DB transaction so the receipt-number advisory lock holds.
+        DB::transaction(fn () => Transaction::create($data));
 
         return redirect()->route('transactions.index')->with('success', 'Transaction recorded.');
+    }
+
+    /**
+     * The official receipt for a completed payment, streamed inline. The
+     * client portal prints the same receipt for the customer.
+     */
+    public function receipt(Transaction $transaction)
+    {
+        abort_unless($transaction->receipt_number, 404);
+
+        $transaction->load('customer');
+
+        $logoPath = public_path('images/nrh-logo.png');
+        $logoSrc = file_exists($logoPath)
+            ? 'data:image/png;base64,'.base64_encode(file_get_contents($logoPath))
+            : '';
+
+        $pdf = Pdf::loadView('transactions.receipt-pdf', [
+            'receipt' => new PaymentReceipt($transaction),
+            'logoSrc' => $logoSrc,
+            'company' => config('billing.company'),
+            'enquiryEmails' => config('billing.receipt_enquiry_emails'),
+        ])->setPaper('a4', 'portrait');
+
+        return $pdf->stream($transaction->receipt_number.'.pdf');
     }
 }

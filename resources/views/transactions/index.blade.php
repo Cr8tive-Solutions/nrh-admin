@@ -38,6 +38,7 @@
                 <th>Reference</th>
                 <th>Status</th>
                 <th>Notes</th>
+                <th></th>
             </tr>
         </thead>
         <tbody>
@@ -55,9 +56,14 @@
                 <td class="font-mono text-xs text-gray-500">{{ $tx->reference ?? '—' }}</td>
                 <td class=""><span class="badge badge-gray">{{ $tx->status }}</span></td>
                 <td class="text-gray-400 text-xs max-w-xs truncate">{{ $tx->notes ?? '—' }}</td>
+                <td class="text-right whitespace-nowrap">
+                    @if($tx->receipt_number)
+                    <a href="{{ route('transactions.receipt', $tx) }}" target="_blank" rel="noopener" class="text-emerald-700 hover:text-emerald-900 text-xs font-medium" title="{{ $tx->receipt_number }}">Receipt →</a>
+                    @endif
+                </td>
             </tr>
             @empty
-            <tr><td colspan="8" style="padding:48px 20px; text-align:center;"><div style="display:flex; flex-direction:column; align-items:center; gap:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" style="color:var(--ink-200);"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span style="font-size:13px; color:var(--ink-400);">No transactions found.</span></div></td></tr>
+            <tr><td colspan="9" style="padding:48px 20px; text-align:center;"><div style="display:flex; flex-direction:column; align-items:center; gap:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" style="color:var(--ink-200);"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span style="font-size:13px; color:var(--ink-400);">No transactions found.</span></div></td></tr>
             @endforelse
         </tbody>
     </table>

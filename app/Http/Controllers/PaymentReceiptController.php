@@ -70,6 +70,7 @@ class PaymentReceiptController extends Controller
                 'type' => 'payment',
                 'amount' => $amount,
                 'reference' => $invoice->number,
+                'payment_reference' => $receipt->reference,
                 'status' => 'completed',
                 'method' => 'Bank Transfer',
                 'notes' => "Receipt #{$receipt->id} verified for invoice {$invoice->number}.",
