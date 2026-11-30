@@ -382,6 +382,12 @@
                     Invoices
                 </a>
 
+                <a href="{{ route('statements.index') }}"
+                   class="sb-link {{ request()->routeIs('statements.*') ? 'active' : '' }}" title="Statements">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+                    Statements
+                </a>
+
                 <a href="{{ route('transactions.index') }}"
                    class="sb-link {{ request()->routeIs('transactions.*') ? 'active' : '' }}" title="Transactions">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>

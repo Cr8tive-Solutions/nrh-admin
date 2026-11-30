@@ -7,6 +7,7 @@ use App\Models\Customer;
 use App\Models\Invoice;
 use App\Models\InvoiceItem;
 use App\Models\ScreeningRequest;
+use App\Models\Transaction;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -416,9 +417,34 @@ class InvoiceController extends Controller
         return redirect()->route('invoices.show', $invoice)->with('success', 'Invoice updated.');
     }
 
+    /**
+     * Settle an invoice by hand. Whatever verified receipts have not covered is
+     * booked as a payment transaction, so the Statement of Account shows the
+     * invoice as settled rather than still owed.
+     */
     public function markPaid(Invoice $invoice)
     {
-        $invoice->update(['status' => 'paid']);
+        if ($invoice->status === 'paid') {
+            return back()->with('error', 'This invoice is already paid.');
+        }
+
+        DB::transaction(function () use ($invoice) {
+            $outstanding = round((float) $invoice->total - $invoice->verifiedReceiptsTotal(), 2);
+
+            $invoice->update(['status' => 'paid']);
+
+            if ($outstanding > 0) {
+                Transaction::create([
+                    'customer_id' => $invoice->customer_id,
+                    'type' => 'payment',
+                    'amount' => $outstanding,
+                    'reference' => $invoice->number,
+                    'status' => 'completed',
+                    'method' => 'Manual',
+                    'notes' => "Invoice {$invoice->number} marked as paid by an admin.",
+                ]);
+            }
+        });
 
         return back()->with('success', 'Invoice marked as paid.');
     }

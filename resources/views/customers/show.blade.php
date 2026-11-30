@@ -395,6 +395,11 @@
         Transactions
         <span class="count">{{ $customer->transactions->count() }}</span>
     </button>
+    {{-- Opens the full statement page rather than an in-page tab. --}}
+    <a href="{{ route('statements.show', $customer) }}" class="ch-tab" style="text-decoration: none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        Statement
+    </a>
 </div>
 
 {{-- ── Company Info ── --}}

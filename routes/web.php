@@ -27,6 +27,7 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RequestQueueController;
 use App\Http\Controllers\ScopePricingController;
 use App\Http\Controllers\StaffController;
+use App\Http\Controllers\StatementController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
@@ -111,6 +112,11 @@ Route::middleware('admin.auth')->group(function () {
     Route::get('/invoices', [InvoiceController::class, 'index'])->name('invoices.index');
 
     Route::get('/transactions', [TransactionController::class, 'index'])->name('transactions.index');
+
+    // Statement of Account — read-only, any admin role (same as invoices).
+    Route::get('/statements', [StatementController::class, 'index'])->name('statements.index');
+    Route::get('/statements/{customer}/pdf', [StatementController::class, 'pdf'])->name('statements.pdf');
+    Route::get('/statements/{customer}', [StatementController::class, 'show'])->name('statements.show');
 
     // NOTE: the bare `/customers/{customer}` and `/invoices/{invoice}` show routes
     // are declared at the BOTTOM of this group — see "Catch-all show routes".
