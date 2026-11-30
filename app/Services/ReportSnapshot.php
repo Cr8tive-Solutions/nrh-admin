@@ -45,6 +45,7 @@ class ReportSnapshot
             return [
                 'candidate_id' => $c->id,
                 'name' => $c->name,
+                'report_number' => $c->report_number,
                 'identity_type' => optional($c->identityType)->name,
                 'identity_number' => $c->identity_number,
                 'mobile' => $c->mobile,

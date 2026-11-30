@@ -318,3 +318,53 @@ it('prints what the candidate provided in the referee credibility table', functi
         ->toContain('FORMER MANAGER')
         ->toContain('AHMAD BIN ALI');
 });
+
+it('prints the candidate report number with the request number on the report', function () {
+    DB::table('request_candidates')->where('id', $this->candidateId)->update(['report_number' => 'REP-2030-0412']);
+    $request = ScreeningRequest::with(['customer', 'candidates.identityType', 'candidates.scopeTypes'])->find($this->requestId);
+
+    $html = view('reports.screening', [
+        'request' => $request,
+        'reference' => $request->reference,
+        'reportNumber' => 'REP-2030-0412',
+        'customer' => $request->customer,
+        'candidates' => $request->candidates,
+        'logoSrc' => '',
+        'completionBasic' => null,
+        'completionPrelim' => null,
+        'completionFull' => null,
+        'reportType' => null,
+        'reportVersion' => null,
+        'reportHash' => null,
+    ])->render();
+
+    expect($html)->toContain('REP NO: REP-2030-0412')
+        ->toContain('REQUEST NO</th>')
+        ->toContain($request->reference);
+});
+
+it('names report downloads after the candidate report number', function () {
+    DB::table('request_candidates')->where('id', $this->candidateId)->update(['report_number' => 'REP-2030-0413']);
+
+    ($this->as)()->post(route('requests.report.generate', [$this->req, $this->candidateId]), ['type' => 'full']);
+    $version = ReportVersion::where('screening_request_id', $this->requestId)->firstOrFail();
+
+    $disposition = ($this->as)()->get(route('requests.report.download', [$this->req, $version]))
+        ->assertOk()
+        ->headers->get('Content-Disposition');
+
+    expect($disposition)->toContain('NRH-Report-REP-2030-0413-')
+        ->and($version->snapshot['candidates'][0]['report_number'])->toBe('REP-2030-0413');
+});
+
+it('shows the report number on the request and finds the request by it', function () {
+    DB::table('request_candidates')->where('id', $this->candidateId)->update(['report_number' => 'REP-2030-0414']);
+
+    ($this->as)()->get(route('requests.show', $this->req))
+        ->assertOk()
+        ->assertSee('REP-2030-0414');
+
+    ($this->as)()->get(route('requests.index', ['search' => 'REP-2030-0414']))
+        ->assertOk()
+        ->assertSee($this->req->reference);
+});

@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>NRH Compliance Screening Report — {{ $reference }}</title>
+<title>NRH Compliance Screening Report — {{ $reportNumber ?? $reference }}</title>
 <style>
 @page { margin: 82px 45px 52px 45px; }
 * { box-sizing: border-box; }
@@ -402,7 +402,7 @@ ol.dl li { margin-bottom: 5px; font-size: 8.5pt; line-height: 1.55; }
         <td class="ph-logo" style="width:35%;"><img src="{{ $logoSrc }}" alt="NRH Intelligence"></td>
     </tr></table>
 </div>
-<div class="pf">REP NO: {{ $reference }} &nbsp;·&nbsp; PRIVATE &amp; CONFIDENTIAL &nbsp;·&nbsp; NRH Intelligence Sdn. Bhd.</div>
+<div class="pf">REP NO: {{ $reportNumber ?? $reference }} &nbsp;·&nbsp; PRIVATE &amp; CONFIDENTIAL &nbsp;·&nbsp; NRH Intelligence Sdn. Bhd.</div>
 
 {{-- ══════════════════════════════════════════
      PAGE 1 — REPORT PROFILE
@@ -414,7 +414,8 @@ ol.dl li { margin-bottom: 5px; font-size: 8.5pt; line-height: 1.55; }
 
 <div class="sh-pt" style="margin-top:4px;">REPORT PROFILE</div>
 <table class="pt">
-    <tr><th class="pt-lbl" style="width:48%;">REPORT REF NO</th>      <td class="pt-val bold">{{ $reference }}</td></tr>
+    <tr><th class="pt-lbl" style="width:48%;">REPORT REF NO</th>      <td class="pt-val bold">{{ $reportNumber ?? $reference }}</td></tr>
+    <tr><th class="pt-lbl">REQUEST NO</th>                             <td class="pt-val">{{ $reference }}</td></tr>
     <tr><th class="pt-lbl">ENGAGING COMPANY</th>                       <td class="pt-val">{{ $customer->name ?? '—' }}</td></tr>
     <tr><th class="pt-lbl">REQUEST DATE</th>                           <td class="pt-val">{{ $request->created_at->inDisplayTz()->format('d F Y') }}</td></tr>
     <tr><th class="pt-lbl">INFO TYPE</th>                              <td class="pt-val">{{ strtoupper(str_replace('_', ' ', $request->type ?? 'DATA & SKILL SCREENING')) }}</td></tr>

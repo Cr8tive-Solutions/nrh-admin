@@ -32,6 +32,7 @@ class RequestQueueController extends Controller
             $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('reference', 'ilike', "%{$search}%")
+                    ->orWhereHas('candidates', fn ($c) => $c->where('report_number', 'ilike', "%{$search}%"))
                     ->orWhereHas('customer', fn ($c) => $c->where('name', 'ilike', "%{$search}%"));
             });
         }

@@ -13,7 +13,7 @@
 <div class="bg-white rounded-lg border border-gray-200 px-4 py-3 mb-4 flex items-center gap-4">
     <form method="GET" action="{{ route('requests.index') }}" class="flex items-center gap-3 flex-1">
         <input type="text" name="search" value="{{ request('search') }}"
-               placeholder="Search reference or customer…"
+               placeholder="Search request, report no. or customer…"
                class="border border-gray-300 rounded-md px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 w-72">
 
         <select name="status" class="border border-gray-300 rounded-md px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">

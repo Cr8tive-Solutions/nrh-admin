@@ -31,7 +31,7 @@ class ReportController extends Controller
             'reportHash' => null,
         ]);
 
-        $filename = 'NRH-Report-Preview-'.$screeningRequest->reference.'-'.$this->candidateSlug($candidate).'.pdf';
+        $filename = 'NRH-Report-Preview-'.($candidate->report_number ?? $screeningRequest->reference).'-'.$this->candidateSlug($candidate).'.pdf';
 
         AdminAuditLog::record('report.previewed', null, [
             'request_id' => $screeningRequest->id,
@@ -211,7 +211,7 @@ class ReportController extends Controller
 
         $bytes = Storage::disk('local')->get($version->file_path);
         $candidateSlug = $version->requestCandidate ? '-'.$this->candidateSlug($version->requestCandidate) : '';
-        $filename = 'NRH-Report-'.$screeningRequest->reference.$candidateSlug.'-'.ucfirst($version->type).'-v'.$version->version.'.pdf';
+        $filename = 'NRH-Report-'.($version->requestCandidate?->report_number ?? $screeningRequest->reference).$candidateSlug.'-'.ucfirst($version->type).'-v'.$version->version.'.pdf';
 
         AdminAuditLog::record('report.downloaded', null, [
             'request_id' => $screeningRequest->id,
@@ -301,6 +301,7 @@ class ReportController extends Controller
         $data = [
             'request' => $screeningRequest,
             'reference' => $screeningRequest->reference,
+            'reportNumber' => $candidate->report_number ?? $screeningRequest->reference,
             'customer' => $screeningRequest->customer,
             'candidates' => $only,
             'logoSrc' => $logoSrc,

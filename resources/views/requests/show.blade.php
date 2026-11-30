@@ -726,6 +726,9 @@
                         $shownIdentity = $canSeeFullIdentity ? $candidate->identity_number : mask_tail($candidate->identity_number);
                         $shownMobile = $canSeeFullIdentity ? $candidate->mobile : mask_tail($candidate->mobile);
                     @endphp
+                    @if($candidate->report_number)
+                    <span><b>Report no:</b> <span style="font-family: 'JetBrains Mono', monospace;">{{ $candidate->report_number }}</span></span>
+                    @endif
                     @if($candidate->identityType)
                     <span><b>{{ $candidate->identityType->name }}:</b> <span style="font-family: 'JetBrains Mono', monospace;">{{ $shownIdentity }}</span></span>
                     @else
